@@ -31,3 +31,12 @@ class Equipment:
 
     def loan_days(self):
         return 1
+
+class Laptop(Equipment):
+    def loan_days(self):
+        return 7
+
+
+class ArduinoKit(Equipment):
+    def loan_days(self):
+        return 14

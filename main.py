@@ -13,6 +13,10 @@ def main():
     print(laptop.get_name(), "is on loan to", laptop.get_student())
     print("Due date:", laptop.get_due())
 
+    # Return the laptop and check that both loan details were cleared.
+    laptop.return_item()
+    print("Loan cleared:", laptop.get_student() == "" and laptop.get_due() is None)
+
 
 if __name__ == "__main__":
     main()

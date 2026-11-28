@@ -46,6 +46,15 @@ class Equipment:
         due = start + timedelta(days=self.loan_days())
         self.__student = student
         self.__due = due
+   
+    def return_item(self):
+        # An item with no due date is already available.
+        if self.__due is None:
+            raise ValueError("Item is already available.")
+
+        # Clear the student name and due date so the item can be borrowed again.
+        self.__student = ""
+        self.__due = None
 
 
 # Each child class sets its own loan period.

@@ -1,12 +1,12 @@
 from datetime import date, timedelta
 
 
-# Store the details shared by all equipment.
+# Both types of equipment share these details and loan rules.
 class Equipment:
     def __init__(self, code, name):
         code = code.strip().upper()
         if not code:
-            raise ValueError("ID cannot be blank.")
+            raise ValueError("Code cannot be blank.")
 
         self.__code = code
         self.rename(name)
@@ -35,29 +35,38 @@ class Equipment:
         return 1
 
     def lend(self, student, start):
+        # The item's class decides how many days to add.
+        due = start + timedelta(days=self.loan_days())
+        self.restore_loan(student, due)
+
+    def restore_loan(self, student, due):
         if self.__due is not None:
             raise ValueError("Item is already on loan.")
 
         student = student.strip()
         if not student:
-            raise ValueError("Student name cannot be blank.")
+            raise ValueError("Student cannot be blank.")
+        if not isinstance(due, date):
+            raise ValueError("Invalid due date.")
 
-        # Use this item's loan period to calculate its due date.
-        due = start + timedelta(days=self.loan_days())
         self.__student = student
         self.__due = due
-   
+
     def return_item(self):
-        # An item with no due date is already available.
         if self.__due is None:
             raise ValueError("Item is already available.")
 
-        # Clear the student name and due date so the item can be borrowed again.
         self.__student = ""
         self.__due = None
 
+    def is_overdue(self, today):
+        if self.__due is None:
+            return False
 
-# Each child class sets its own loan period.
+        # The student can still return the item on its due date.
+        return today > self.__due
+
+
 class Laptop(Equipment):
     def loan_days(self):
         return 7

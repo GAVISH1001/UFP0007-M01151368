@@ -1,56 +1,65 @@
 # Lab Equipment Loans
 
-UFP0007 — Option B: Lab Equipment Loans
+**UFP0007 — Option B: Lab Equipment Loans**
 
-This Python program keeps track of laptops and Arduino kits that students borrow from a lab. Each item has a unique code. The program records who borrowed it, calculates its due date, and shows which loans are overdue.
+This program helps a lab assistant track laptops and Arduino kits borrowed by students. It records who borrowed each item, calculates when it is due, and shows which loans are overdue. The sample data is fictional.
 
-## How to run the program
+## How to run the program from the ZIP
 
-1. Open the project folder in VS Code.
-2. Select **Terminal → New Terminal**.
-3. On Windows, run `py main.py`. You can also use `python main.py` if that is your Python command.
-4. Enter a number from the menu and press Enter.
+1. Right-click the downloaded ZIP file and select **Extract All**.
+2. Open the extracted folder. If there is another folder inside it, open that folder until you see `main.py`, `equipment.py`, `inventory.py`, and `storage.py` together.
+3. In VS Code, choose **File → Open Folder** and select the folder containing `main.py`.
+4. Choose **Terminal → New Terminal**.
+5. On Windows, run:
 
-The program uses Python 3 and its standard library. No extra packages are required.
+   ```powershell
+   py main.py
+   ```
 
-## Menu options
+   If your computer uses the `python` command instead, run `python main.py`.
+
+6. Enter a menu number and press **Enter**. When finished, choose **0** to save and exit.
+
+Python 3 is required. The program uses only the Python standard library. Keep the files together and run the program from the same folder each time so it can find `equipment.csv`.
+
+## Menu
 
 | Choice | Action | What it does |
 |---|---|---|
-| 1 | Add | Add a `laptop` or `arduino` using a unique code and a name. |
-| 2 | View all | Display all equipment and its loan status. |
-| 3 | Search | Find an item by code. For example, `l01` finds `L01`. |
-| 4 | Rename | Change the name of an existing item. |
-| 5 | Lend | Enter an item code and a student name to start a loan. |
-| 6 | Return | Clear the student and due date so the item is available again. |
-| 7 | Show overdue | Display active loans whose due dates have passed. |
-| 0 | Save and exit | Save the equipment and current loans to `equipment.csv`, then close the program. |
+| 1 | Add | Adds a `laptop` or `arduino` with a unique code and a name. |
+| 2 | View all | Lists the equipment and shows whether each item is available or on loan. |
+| 3 | Search | Finds an item by code. For example, `l01` finds `L01`. |
+| 4 | Rename | Changes the name of an existing item. |
+| 5 | Lend | Records the student borrowing the item and calculates its due date. |
+| 6 | Return | Clears the student and due date so the item is available again. |
+| 7 | Show overdue | Lists borrowed items whose due dates have passed. |
+| 0 | Save and exit | Saves the inventory to `equipment.csv` and closes the program. |
 
 ## Loan rules
 
-- Laptops can be borrowed for **7 days** and Arduino kits for **14 days**.
-- A loan starts on the day the item is lent. An item due today becomes overdue tomorrow.
+- A laptop can be borrowed for **7 days**.
+- An Arduino kit can be borrowed for **14 days**.
+- An item due today becomes overdue tomorrow.
 - An item already on loan must be returned before another student can borrow it.
-
-## Saving and loading
-
-The program loads `equipment.csv` when it starts. If the file is missing, it starts with an empty inventory. Choose **0 — Save and exit** before closing the terminal to keep your changes. The next time you run the program from the same folder, it loads the saved items, student names, and due dates.
 
 ## Project files
 
 | File | Purpose |
 |---|---|
-| `main.py` | Starts the program, displays the menu, and handles user choices. |
-| `equipment.py` | Defines `Equipment`, `Laptop`, and `ArduinoKit` and their loan rules. |
+| `main.py` | Starts the program, displays the menu, and handles the user's choices. |
+| `equipment.py` | Defines the `Equipment`, `Laptop`, and `ArduinoKit` classes and their loan rules. |
 | `inventory.py` | Adds, finds, and displays equipment. |
-| `storage.py` | Saves equipment to CSV and loads it at startup. |
-| `equipment.csv` | Stores equipment and loan records using fictional data. |
+| `storage.py` | Saves the inventory to CSV and loads it when the program starts. |
+| `equipment.csv` | Stores equipment codes, names, types, students, and due dates. |
+| `class-diagram.png` | Shows the parent class and its two child classes. |
 | `TESTPLAN.md` | Records test inputs, expected results, actual results, and pass/fail outcomes. |
 
-## Example: check that a loan was saved
+## How to check that saving works
 
-1. Choose **1** and enter `laptop`, an unused code such as `L99`, and `Practice laptop`.
-2. Choose **5**, enter `L99`, and lend it to the fictional student `Nova`. Note the due date.
-3. Choose **0** to save and exit.
-4. Run `py main.py` again and choose **3**. Search for `l99`.
-5. Check that the laptop still shows `Nova` and the same due date.
+1. Choose **1** and add a laptop using an unused code, such as `L99`, and the name `Practice laptop`.
+2. Choose **5**, enter the same code, and lend the laptop to the fictional student `Nova`. Note the due date shown.
+3. Choose **0** to save and exit. Open `equipment.csv` in VS Code and find the row for that code.
+4. Run `py main.py` again from the same folder. Choose **3** and search for `l99`.
+5. Check that the student and due date match the saved row.
+
+If `equipment.csv` is missing on the first run, the program starts with an empty inventory. Choosing **0** creates the file.

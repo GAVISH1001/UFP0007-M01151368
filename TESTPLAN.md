@@ -18,3 +18,9 @@ Run command: `py main.py`
 | 9 | Save and reload both loans | Normal | Choose 0, inspect equipment.csv, restart, then choose 2 | Both loans reload with their saved students and dates. | The CSV and restarted program both showed L01 with Joseph due 2026-12-11 and A02 with Halen due 2026-12-18. | Pass |
 | 10 | Return a laptop | Normal | 6 → L01, then 3 → L01, then 0 | L01 becomes available again. | Searching for L01 after its return displayed Demo Laptop and Available. | Pass |
 | 11 | Check the overdue boundary | Boundary | Lend T01 on 1 Dec and check 8 Dec and 9 Dec | The loan is on time on 8 Dec and overdue on 9 Dec. | Due date was 2026-12-08. The check returned False on 8 Dec and True on 9 Dec. | Pass |
+
+## Debugger screenshot
+
+![VS Code debugger paused in find_item with the local variables visible](screenshots/debug-search.png)
+
+Figure 2. Inspecting the equipment code during a search in `find_item()`.

@@ -70,4 +70,4 @@ If `equipment.csv` is missing on the first run, the program starts with an empty
 
 Open the [test plan](TESTPLAN.md) for the normal, invalid, and boundary tests. These cover adding equipment, searching, lending, returning, saving and reloading, and checking when a loan becomes overdue.
 
-The [debugger screenshot](screenshots/debug-search.png) shows the search paused in `find_item()` so the search code and the current item can be inspected.
+The [View debugger screenshot](screenshots/debug-search.png) shows the search paused in `find_item()` so the search code and the current item can be inspected.

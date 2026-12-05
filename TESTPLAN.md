@@ -1,8 +1,18 @@
 # Lab Equipment Loans — Test Plan
 
-Date tested: [enter the date you ran the tests]
 
-Starting data: `equipment.csv` contained L01, Demo Laptop, available.
+Dates tested:
+- Tests 1–11: 4 December 2026
+- Test 12: 6 December 2026
+
+Starting data for tests 1–11: 
+In a separate copy of the project, start with an `equipment.csv` file containing only these two lines:
+
+```csv
+kind,id,name,student,due
+laptop,L01,Demo Laptop,,
+```
+
 Run command: `py main.py`
 
 | No. | Test | Data | Input | Expected | Actual | Pass/Fail |
@@ -18,6 +28,7 @@ Run command: `py main.py`
 | 9 | Save and reload both loans | Normal | Choose 0, inspect equipment.csv, restart, then choose 2 | Both loans reload with their saved students and dates. | The CSV and restarted program both showed L01 with Joseph due 2026-12-11 and A02 with Halen due 2026-12-18. | Pass |
 | 10 | Return a laptop | Normal | 6 → L01, then 3 → L01, then 0 | L01 becomes available again. | Searching for L01 after its return displayed Demo Laptop and Available. | Pass |
 | 11 | Check the overdue boundary | Boundary | Lend T01 on 1 Dec and check 8 Dec and 9 Dec | The loan is on time on 8 Dec and overdue on 9 Dec. | Due date was 2026-12-08. The check returned False on 8 Dec and True on 9 Dec. | Pass |
+| 12 | First run without a CSV file | Normal | Start without equipment.csv, choose 2, then choose 0. | The inventory starts empty and saving creates a CSV with only the header. | The program displayed “Starting with an empty inventory.” Choice 2 showed “Inventory is empty.” After choice 0, equipment.csv contained only the header. | Pass |
 
 ## Debugger screenshot
 
